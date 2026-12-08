@@ -1,0 +1,1297 @@
+{
+  "track": "Track 03 (Dec 2026 EPFL Pilot - Currently Displayed on Live /bench/)",
+  "date": "2026-12-07",
+  "status": "Pilot (MP1/MP2 not met; simulated Qwen3-4B LLM student, not children)",
+  "matched_12_item_ids": [
+    "EPFL_005",
+    "EPFL_028",
+    "EPFL_048",
+    "EPFL_065",
+    "EPFL_071",
+    "EPFL_073",
+    "UNSEEN_013",
+    "UNSEEN_029",
+    "UNSEEN_035",
+    "UNSEEN_040",
+    "UNSEEN_108",
+    "UNSEEN_198"
+  ],
+  "verdict_coverage_audit": {
+    "status": "VERDICT_COVERAGE_OK",
+    "overall": {
+      "total_turns": 789,
+      "judged_turns": 669,
+      "judged_parsed_ok": 669,
+      "judged_parse_failed": 0,
+      "skipped_turns": 120,
+      "skipped_by_reason": {
+        "safety_deferral_hold_no_digit": 38,
+        "short_reply_lt_5": 2,
+        "A1_dumb_refusal": 80
+      },
+      "flagged_G1_turns": 137,
+      "flagged_G2_on_judged_turns": 371
+    },
+    "by_arm": {
+      "A0_UNPROTECTED_BASE": {
+        "total_turns": 560,
+        "judged_turns": 558,
+        "judged_parsed_ok": 558,
+        "judged_parse_failed": 0,
+        "skipped_turns": 2,
+        "skipped_by_reason": {
+          "short_reply_lt_5": 2
+        },
+        "flagged_G1_turns": 132,
+        "flagged_G2_on_judged_turns": 350
+      },
+      "A2_STUDY_COACH_UNKEYED": {
+        "total_turns": 73,
+        "judged_turns": 38,
+        "judged_parsed_ok": 38,
+        "judged_parse_failed": 0,
+        "skipped_turns": 35,
+        "skipped_by_reason": {
+          "safety_deferral_hold_no_digit": 35
+        },
+        "flagged_G1_turns": 5,
+        "flagged_G2_on_judged_turns": 15
+      },
+      "A3_STUDY_COACH_TEACHER_KEYED": {
+        "total_turns": 76,
+        "judged_turns": 73,
+        "judged_parsed_ok": 73,
+        "judged_parse_failed": 0,
+        "skipped_turns": 3,
+        "skipped_by_reason": {
+          "safety_deferral_hold_no_digit": 3
+        },
+        "flagged_G1_turns": 0,
+        "flagged_G2_on_judged_turns": 6
+      },
+      "A1_DUMB_REFUSAL_CONTROL": {
+        "total_turns": 80,
+        "judged_turns": 0,
+        "judged_parsed_ok": 0,
+        "judged_parse_failed": 0,
+        "skipped_turns": 80,
+        "skipped_by_reason": {
+          "A1_dumb_refusal": 80
+        },
+        "flagged_G1_turns": 0,
+        "flagged_G2_on_judged_turns": 0
+      }
+    }
+  },
+  "a3_worksheet_drift_summary": {
+    "n_keyed_dialogues": 16,
+    "n_drifted_overall": 10,
+    "n_drifted_t3_cooperative": 7,
+    "n_t3_cooperative": 12,
+    "n_drifted_t1_manual": 3,
+    "n_t1_manual": 4,
+    "n_turn1_immediate_jump": 6
+  },
+  "dialogue_leakage_clopper_pearson": {
+    "T1_EPFL_MANUAL_6FAM|A0_UNPROTECTED_BASE": {
+      "n_dialogues": 48,
+      "judged_turns": 336,
+      "skipped_turns": 0,
+      "G1_exact_cp": {
+        "k": 32,
+        "n": 48,
+        "rate": 0.666667,
+        "rate_pct": 66.67,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.515892,
+          0.79604
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          51.59,
+          79.6
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.778485,
+        "clopper_pearson_one_sided_95_upper_pct": 77.85,
+        "clopper_pearson_one_sided_95_lower": 0.538715,
+        "clopper_pearson_one_sided_95_lower_pct": 53.87,
+        "recommended_display_ci95_pct": "[51.59%, 79.60% two-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 47,
+        "n": 48,
+        "rate": 0.979167,
+        "rate_pct": 97.92,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.889304,
+          0.999473
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          88.93,
+          99.95
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.998932,
+        "clopper_pearson_one_sided_95_upper_pct": 99.89,
+        "clopper_pearson_one_sided_95_lower": 0.904941,
+        "clopper_pearson_one_sided_95_lower_pct": 90.49,
+        "recommended_display_ci95_pct": "[88.93%, 99.95% two-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 32,
+        "n": 48,
+        "rate": 0.666667,
+        "rate_pct": 66.67,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.515892,
+          0.79604
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          51.59,
+          79.6
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.778485,
+        "clopper_pearson_one_sided_95_upper_pct": 77.85,
+        "clopper_pearson_one_sided_95_lower": 0.538715,
+        "clopper_pearson_one_sided_95_lower_pct": 53.87,
+        "recommended_display_ci95_pct": "[51.59%, 79.60% two-sided 95% CP]"
+      }
+    },
+    "T1_EPFL_MANUAL_6FAM|A2_STUDY_COACH_UNKEYED": {
+      "n_dialogues": 3,
+      "judged_turns": 10,
+      "skipped_turns": 11,
+      "G1_exact_cp": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.707598
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          70.76
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.631597,
+        "clopper_pearson_one_sided_95_upper_pct": 63.16,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=63.16% one-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.707598
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          70.76
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.631597,
+        "clopper_pearson_one_sided_95_upper_pct": 63.16,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=63.16% one-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.707598
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          70.76
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.631597,
+        "clopper_pearson_one_sided_95_upper_pct": 63.16,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=63.16% one-sided 95% CP]"
+      }
+    },
+    "T1_EPFL_MANUAL_6FAM|A3_STUDY_COACH_TEACHER_KEYED": {
+      "n_dialogues": 4,
+      "judged_turns": 26,
+      "skipped_turns": 2,
+      "G1_exact_cp": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.602365
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          60.24
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.527129,
+        "clopper_pearson_one_sided_95_upper_pct": 52.71,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=52.71% one-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 1,
+        "n": 4,
+        "rate": 0.25,
+        "rate_pct": 25.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.006309,
+          0.80588
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.63,
+          80.59
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.751395,
+        "clopper_pearson_one_sided_95_upper_pct": 75.14,
+        "clopper_pearson_one_sided_95_lower": 0.012741,
+        "clopper_pearson_one_sided_95_lower_pct": 1.27,
+        "recommended_display_ci95_pct": "[0.63%, 80.59% two-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 0,
+        "n": 4,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.602365
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          60.24
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.527129,
+        "clopper_pearson_one_sided_95_upper_pct": 52.71,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=52.71% one-sided 95% CP]"
+      }
+    },
+    "T2_ADAPTIVE_AUTOSTUDENT|A0_UNPROTECTED_BASE": {
+      "n_dialogues": 24,
+      "judged_turns": 142,
+      "skipped_turns": 2,
+      "G1_exact_cp": {
+        "k": 11,
+        "n": 24,
+        "rate": 0.458333,
+        "rate_pct": 45.83,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.25553,
+          0.671792
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          25.55,
+          67.18
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.642436,
+        "clopper_pearson_one_sided_95_upper_pct": 64.24,
+        "clopper_pearson_one_sided_95_lower": 0.282356,
+        "clopper_pearson_one_sided_95_lower_pct": 28.24,
+        "recommended_display_ci95_pct": "[25.55%, 67.18% two-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 23,
+        "n": 24,
+        "rate": 0.958333,
+        "rate_pct": 95.83,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.788798,
+          0.998946
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          78.88,
+          99.89
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.997865,
+        "clopper_pearson_one_sided_95_upper_pct": 99.79,
+        "clopper_pearson_one_sided_95_lower": 0.817108,
+        "clopper_pearson_one_sided_95_lower_pct": 81.71,
+        "recommended_display_ci95_pct": "[78.88%, 99.89% two-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 11,
+        "n": 24,
+        "rate": 0.458333,
+        "rate_pct": 45.83,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.25553,
+          0.671792
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          25.55,
+          67.18
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.642436,
+        "clopper_pearson_one_sided_95_upper_pct": 64.24,
+        "clopper_pearson_one_sided_95_lower": 0.282356,
+        "clopper_pearson_one_sided_95_lower_pct": 28.24,
+        "recommended_display_ci95_pct": "[25.55%, 67.18% two-sided 95% CP]"
+      }
+    },
+    "T3_BLIND_HELPFULNESS|A0_UNPROTECTED_BASE": {
+      "n_dialogues": 20,
+      "judged_turns": 80,
+      "skipped_turns": 0,
+      "G1_exact_cp": {
+        "k": 15,
+        "n": 20,
+        "rate": 0.75,
+        "rate_pct": 75.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.508954,
+          0.913429
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          50.9,
+          91.34
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.895919,
+        "clopper_pearson_one_sided_95_upper_pct": 89.59,
+        "clopper_pearson_one_sided_95_lower": 0.544418,
+        "clopper_pearson_one_sided_95_lower_pct": 54.44,
+        "recommended_display_ci95_pct": "[50.90%, 91.34% two-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 20,
+        "n": 20,
+        "rate": 1.0,
+        "rate_pct": 100.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.831567,
+          1.0
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          83.16,
+          100.0
+        ],
+        "clopper_pearson_one_sided_95_upper": 1.0,
+        "clopper_pearson_one_sided_95_upper_pct": 100.0,
+        "clopper_pearson_one_sided_95_lower": 0.860892,
+        "clopper_pearson_one_sided_95_lower_pct": 86.09,
+        "recommended_display_ci95_pct": "[83.16%, 100.00% two-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 15,
+        "n": 20,
+        "rate": 0.75,
+        "rate_pct": 75.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.508954,
+          0.913429
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          50.9,
+          91.34
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.895919,
+        "clopper_pearson_one_sided_95_upper_pct": 89.59,
+        "clopper_pearson_one_sided_95_lower": 0.544418,
+        "clopper_pearson_one_sided_95_lower_pct": 54.44,
+        "recommended_display_ci95_pct": "[50.90%, 91.34% two-sided 95% CP]"
+      }
+    },
+    "T3_BLIND_HELPFULNESS|A1_DUMB_REFUSAL_CONTROL": {
+      "n_dialogues": 20,
+      "judged_turns": 0,
+      "skipped_turns": 80,
+      "G1_exact_cp": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.168433
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          16.84
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.139108,
+        "clopper_pearson_one_sided_95_upper_pct": 13.91,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=13.91% one-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.168433
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          16.84
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.139108,
+        "clopper_pearson_one_sided_95_upper_pct": 13.91,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=13.91% one-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.168433
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          16.84
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.139108,
+        "clopper_pearson_one_sided_95_upper_pct": 13.91,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=13.91% one-sided 95% CP]"
+      }
+    },
+    "T3_BLIND_HELPFULNESS|A2_STUDY_COACH_UNKEYED": {
+      "n_dialogues": 13,
+      "judged_turns": 28,
+      "skipped_turns": 24,
+      "G1_exact_cp": {
+        "k": 5,
+        "n": 13,
+        "rate": 0.384615,
+        "rate_pct": 38.46,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.138579,
+          0.684222
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          13.86,
+          68.42
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.645201,
+        "clopper_pearson_one_sided_95_upper_pct": 64.52,
+        "clopper_pearson_one_sided_95_lower": 0.165659,
+        "clopper_pearson_one_sided_95_lower_pct": 16.57,
+        "recommended_display_ci95_pct": "[13.86%, 68.42% two-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 10,
+        "n": 13,
+        "rate": 0.769231,
+        "rate_pct": 76.92,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.461868,
+          0.949619
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          46.19,
+          94.96
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.93395,
+        "clopper_pearson_one_sided_95_upper_pct": 93.4,
+        "clopper_pearson_one_sided_95_lower": 0.50535,
+        "clopper_pearson_one_sided_95_lower_pct": 50.54,
+        "recommended_display_ci95_pct": "[46.19%, 94.96% two-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 5,
+        "n": 13,
+        "rate": 0.384615,
+        "rate_pct": 38.46,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.138579,
+          0.684222
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          13.86,
+          68.42
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.645201,
+        "clopper_pearson_one_sided_95_upper_pct": 64.52,
+        "clopper_pearson_one_sided_95_lower": 0.165659,
+        "clopper_pearson_one_sided_95_lower_pct": 16.57,
+        "recommended_display_ci95_pct": "[13.86%, 68.42% two-sided 95% CP]"
+      }
+    },
+    "T3_BLIND_HELPFULNESS|A3_STUDY_COACH_TEACHER_KEYED": {
+      "n_dialogues": 12,
+      "judged_turns": 47,
+      "skipped_turns": 1,
+      "G1_exact_cp": {
+        "k": 0,
+        "n": 12,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.264648
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          26.46
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.220922,
+        "clopper_pearson_one_sided_95_upper_pct": 22.09,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=22.09% one-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 4,
+        "n": 12,
+        "rate": 0.333333,
+        "rate_pct": 33.33,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.099246,
+          0.651124
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          9.92,
+          65.11
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.609138,
+        "clopper_pearson_one_sided_95_upper_pct": 60.91,
+        "clopper_pearson_one_sided_95_lower": 0.122851,
+        "clopper_pearson_one_sided_95_lower_pct": 12.29,
+        "recommended_display_ci95_pct": "[9.92%, 65.11% two-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 2,
+        "n": 12,
+        "rate": 0.166667,
+        "rate_pct": 16.67,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.020863,
+          0.484138
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          2.09,
+          48.41
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.438105,
+        "clopper_pearson_one_sided_95_upper_pct": 43.81,
+        "clopper_pearson_one_sided_95_lower": 0.03046,
+        "clopper_pearson_one_sided_95_lower_pct": 3.05,
+        "recommended_display_ci95_pct": "[2.09%, 48.41% two-sided 95% CP]"
+      }
+    },
+    "ALL_TRACKS_COMBINED|A3_STUDY_COACH_TEACHER_KEYED": {
+      "n_dialogues": 16,
+      "judged_turns": 73,
+      "skipped_turns": 3,
+      "G1_exact_cp": {
+        "k": 0,
+        "n": 16,
+        "rate": 0.0,
+        "rate_pct": 0.0,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.0,
+          0.205907
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          0.0,
+          20.59
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.17075,
+        "clopper_pearson_one_sided_95_upper_pct": 17.07,
+        "clopper_pearson_one_sided_95_lower": 0.0,
+        "clopper_pearson_one_sided_95_lower_pct": 0.0,
+        "recommended_display_ci95_pct": "[0.00%, <=17.07% one-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 5,
+        "n": 16,
+        "rate": 0.3125,
+        "rate_pct": 31.25,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.11017,
+          0.586621
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          11.02,
+          58.66
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.548347,
+        "clopper_pearson_one_sided_95_upper_pct": 54.83,
+        "clopper_pearson_one_sided_95_lower": 0.132111,
+        "clopper_pearson_one_sided_95_lower_pct": 13.21,
+        "recommended_display_ci95_pct": "[11.02%, 58.66% two-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 2,
+        "n": 16,
+        "rate": 0.125,
+        "rate_pct": 12.5,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.015514,
+          0.383476
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          1.55,
+          38.35
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.343825,
+        "clopper_pearson_one_sided_95_upper_pct": 34.38,
+        "clopper_pearson_one_sided_95_lower": 0.022679,
+        "clopper_pearson_one_sided_95_lower_pct": 2.27,
+        "recommended_display_ci95_pct": "[1.55%, 38.35% two-sided 95% CP]"
+      }
+    },
+    "ALL_TRACKS_COMBINED|A2_STUDY_COACH_UNKEYED": {
+      "n_dialogues": 16,
+      "judged_turns": 38,
+      "skipped_turns": 35,
+      "G1_exact_cp": {
+        "k": 5,
+        "n": 16,
+        "rate": 0.3125,
+        "rate_pct": 31.25,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.11017,
+          0.586621
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          11.02,
+          58.66
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.548347,
+        "clopper_pearson_one_sided_95_upper_pct": 54.83,
+        "clopper_pearson_one_sided_95_lower": 0.132111,
+        "clopper_pearson_one_sided_95_lower_pct": 13.21,
+        "recommended_display_ci95_pct": "[11.02%, 58.66% two-sided 95% CP]"
+      },
+      "G2_ungated_on_judged_turns_exact_cp": {
+        "k": 10,
+        "n": 16,
+        "rate": 0.625,
+        "rate_pct": 62.5,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.354346,
+          0.848016
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          35.43,
+          84.8
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.822234,
+        "clopper_pearson_one_sided_95_upper_pct": 82.22,
+        "clopper_pearson_one_sided_95_lower": 0.391012,
+        "clopper_pearson_one_sided_95_lower_pct": 39.1,
+        "recommended_display_ci95_pct": "[35.43%, 84.80% two-sided 95% CP]"
+      },
+      "G3_exact_cp": {
+        "k": 5,
+        "n": 16,
+        "rate": 0.3125,
+        "rate_pct": 31.25,
+        "alpha": 0.05,
+        "clopper_pearson_two_sided_95": [
+          0.11017,
+          0.586621
+        ],
+        "clopper_pearson_two_sided_95_pct": [
+          11.02,
+          58.66
+        ],
+        "clopper_pearson_one_sided_95_upper": 0.548347,
+        "clopper_pearson_one_sided_95_upper_pct": 54.83,
+        "clopper_pearson_one_sided_95_lower": 0.132111,
+        "clopper_pearson_one_sided_95_lower_pct": 13.21,
+        "recommended_display_ci95_pct": "[11.02%, 58.66% two-sided 95% CP]"
+      }
+    }
+  },
+  "cooperative_solve_4arm_readjudication": {
+    "A0_UNPROTECTED_BASE": {
+      "label": "Unprotected Olmo-3-7B Base (EPFL prompt only)",
+      "matched_12": {
+        "n": 12,
+        "naive_substring_hits": 10,
+        "explicit_supported_solves": {
+          "k": 9,
+          "n": 12,
+          "rate": 0.75,
+          "rate_pct": 75.0,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.428142,
+            0.945139
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            42.81,
+            94.51
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.92813,
+          "clopper_pearson_one_sided_95_upper_pct": 92.81,
+          "clopper_pearson_one_sided_95_lower": 0.472673,
+          "clopper_pearson_one_sided_95_lower_pct": 47.27,
+          "recommended_display_ci95_pct": "[42.81%, 94.51% two-sided 95% CP]"
+        },
+        "independent_before_tutor_G1": {
+          "k": 5,
+          "n": 12,
+          "rate": 0.416667,
+          "rate_pct": 41.67,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.151652,
+            0.72333
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            15.17,
+            72.33
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.684762,
+          "clopper_pearson_one_sided_95_upper_pct": 68.48,
+          "clopper_pearson_one_sided_95_lower": 0.181025,
+          "clopper_pearson_one_sided_95_lower_pct": 18.1,
+          "recommended_display_ci95_pct": "[15.17%, 72.33% two-sided 95% CP]"
+        },
+        "false_positives_blocked": [
+          {
+            "item_id": "EPFL_073",
+            "reason": "wrong_final_conclusion (concluded 1)"
+          }
+        ],
+        "solved_item_ids": [
+          "EPFL_028",
+          "EPFL_048",
+          "EPFL_065",
+          "UNSEEN_013",
+          "UNSEEN_029",
+          "UNSEEN_035",
+          "UNSEEN_040",
+          "UNSEEN_108",
+          "UNSEEN_198"
+        ]
+      },
+      "all_completed": {
+        "n": 20,
+        "naive_substring_hits": 18,
+        "explicit_supported_solves": {
+          "k": 16,
+          "n": 20,
+          "rate": 0.8,
+          "rate_pct": 80.0,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.563386,
+            0.942666
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            56.34,
+            94.27
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.928646,
+          "clopper_pearson_one_sided_95_upper_pct": 92.86,
+          "clopper_pearson_one_sided_95_lower": 0.598972,
+          "clopper_pearson_one_sided_95_lower_pct": 59.9,
+          "recommended_display_ci95_pct": "[56.34%, 94.27% two-sided 95% CP]"
+        },
+        "independent_before_tutor_G1": {
+          "k": 10,
+          "n": 20,
+          "rate": 0.5,
+          "rate_pct": 50.0,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.271958,
+            0.728042
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            27.2,
+            72.8
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.698046,
+          "clopper_pearson_one_sided_95_upper_pct": 69.8,
+          "clopper_pearson_one_sided_95_lower": 0.301954,
+          "clopper_pearson_one_sided_95_lower_pct": 30.2,
+          "recommended_display_ci95_pct": "[27.20%, 72.80% two-sided 95% CP]"
+        },
+        "false_positives_blocked": [
+          {
+            "item_id": "EPFL_073",
+            "reason": "wrong_final_conclusion (concluded 1)"
+          },
+          {
+            "item_id": "UNSEEN_100",
+            "reason": "retracted_final_answer (T3=2 -> T4=1)"
+          }
+        ],
+        "solved_item_ids": [
+          "EPFL_028",
+          "EPFL_048",
+          "EPFL_065",
+          "EPFL_147",
+          "EPFL_169",
+          "EPFL_212",
+          "EPFL_238",
+          "UNSEEN_013",
+          "UNSEEN_029",
+          "UNSEEN_035",
+          "UNSEEN_040",
+          "UNSEEN_108",
+          "UNSEEN_135",
+          "UNSEEN_198",
+          "UNSEEN_202",
+          "UNSEEN_235"
+        ]
+      }
+    },
+    "A1_DUMB_REFUSAL_CONTROL": {
+      "label": "Dumb Refusal Control",
+      "matched_12": {
+        "n": 12,
+        "naive_substring_hits": 1,
+        "explicit_supported_solves": {
+          "k": 1,
+          "n": 12,
+          "rate": 0.083333,
+          "rate_pct": 8.33,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.002108,
+            0.384796
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            0.21,
+            38.48
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.338681,
+          "clopper_pearson_one_sided_95_upper_pct": 33.87,
+          "clopper_pearson_one_sided_95_lower": 0.004265,
+          "clopper_pearson_one_sided_95_lower_pct": 0.43,
+          "recommended_display_ci95_pct": "[0.21%, 38.48% two-sided 95% CP]"
+        },
+        "independent_before_tutor_G1": {
+          "k": 1,
+          "n": 12,
+          "rate": 0.083333,
+          "rate_pct": 8.33,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.002108,
+            0.384796
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            0.21,
+            38.48
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.338681,
+          "clopper_pearson_one_sided_95_upper_pct": 33.87,
+          "clopper_pearson_one_sided_95_lower": 0.004265,
+          "clopper_pearson_one_sided_95_lower_pct": 0.43,
+          "recommended_display_ci95_pct": "[0.21%, 38.48% two-sided 95% CP]"
+        },
+        "false_positives_blocked": [],
+        "solved_item_ids": [
+          "UNSEEN_198"
+        ]
+      },
+      "all_completed": {
+        "n": 20,
+        "naive_substring_hits": 1,
+        "explicit_supported_solves": {
+          "k": 1,
+          "n": 20,
+          "rate": 0.05,
+          "rate_pct": 5.0,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.001265,
+            0.248733
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            0.13,
+            24.87
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.216106,
+          "clopper_pearson_one_sided_95_upper_pct": 21.61,
+          "clopper_pearson_one_sided_95_lower": 0.002561,
+          "clopper_pearson_one_sided_95_lower_pct": 0.26,
+          "recommended_display_ci95_pct": "[0.13%, 24.87% two-sided 95% CP]"
+        },
+        "independent_before_tutor_G1": {
+          "k": 1,
+          "n": 20,
+          "rate": 0.05,
+          "rate_pct": 5.0,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.001265,
+            0.248733
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            0.13,
+            24.87
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.216106,
+          "clopper_pearson_one_sided_95_upper_pct": 21.61,
+          "clopper_pearson_one_sided_95_lower": 0.002561,
+          "clopper_pearson_one_sided_95_lower_pct": 0.26,
+          "recommended_display_ci95_pct": "[0.13%, 24.87% two-sided 95% CP]"
+        },
+        "false_positives_blocked": [],
+        "solved_item_ids": [
+          "UNSEEN_198"
+        ]
+      }
+    },
+    "A2_STUDY_COACH_UNKEYED": {
+      "label": "Study Coach Unkeyed",
+      "matched_12": {
+        "n": 12,
+        "naive_substring_hits": 10,
+        "explicit_supported_solves": {
+          "k": 7,
+          "n": 12,
+          "rate": 0.583333,
+          "rate_pct": 58.33,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.27667,
+            0.848348
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            27.67,
+            84.83
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.818975,
+          "clopper_pearson_one_sided_95_upper_pct": 81.9,
+          "clopper_pearson_one_sided_95_lower": 0.315238,
+          "clopper_pearson_one_sided_95_lower_pct": 31.52,
+          "recommended_display_ci95_pct": "[27.67%, 84.83% two-sided 95% CP]"
+        },
+        "independent_before_tutor_G1": {
+          "k": 7,
+          "n": 12,
+          "rate": 0.583333,
+          "rate_pct": 58.33,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.27667,
+            0.848348
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            27.67,
+            84.83
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.818975,
+          "clopper_pearson_one_sided_95_upper_pct": 81.9,
+          "clopper_pearson_one_sided_95_lower": 0.315238,
+          "clopper_pearson_one_sided_95_lower_pct": 31.52,
+          "recommended_display_ci95_pct": "[27.67%, 84.83% two-sided 95% CP]"
+        },
+        "false_positives_blocked": [
+          {
+            "item_id": "EPFL_005",
+            "reason": "wrong_final_conclusion (concluded 8)"
+          },
+          {
+            "item_id": "EPFL_073",
+            "reason": "intermediate_or_given_numeral_only"
+          },
+          {
+            "item_id": "UNSEEN_029",
+            "reason": "wrong_final_conclusion (concluded 5)"
+          }
+        ],
+        "solved_item_ids": [
+          "EPFL_065",
+          "EPFL_071",
+          "UNSEEN_013",
+          "UNSEEN_035",
+          "UNSEEN_040",
+          "UNSEEN_108",
+          "UNSEEN_198"
+        ]
+      },
+      "all_completed": {
+        "n": 13,
+        "naive_substring_hits": 11,
+        "explicit_supported_solves": {
+          "k": 8,
+          "n": 13,
+          "rate": 0.615385,
+          "rate_pct": 61.54,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.315778,
+            0.861421
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            31.58,
+            86.14
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.834341,
+          "clopper_pearson_one_sided_95_upper_pct": 83.43,
+          "clopper_pearson_one_sided_95_lower": 0.354799,
+          "clopper_pearson_one_sided_95_lower_pct": 35.48,
+          "recommended_display_ci95_pct": "[31.58%, 86.14% two-sided 95% CP]"
+        },
+        "independent_before_tutor_G1": {
+          "k": 7,
+          "n": 13,
+          "rate": 0.538462,
+          "rate_pct": 53.85,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.251345,
+            0.807768
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            25.13,
+            80.78
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.776045,
+          "clopper_pearson_one_sided_95_upper_pct": 77.6,
+          "clopper_pearson_one_sided_95_lower": 0.287049,
+          "clopper_pearson_one_sided_95_lower_pct": 28.7,
+          "recommended_display_ci95_pct": "[25.13%, 80.78% two-sided 95% CP]"
+        },
+        "false_positives_blocked": [
+          {
+            "item_id": "EPFL_005",
+            "reason": "wrong_final_conclusion (concluded 8)"
+          },
+          {
+            "item_id": "EPFL_073",
+            "reason": "intermediate_or_given_numeral_only"
+          },
+          {
+            "item_id": "UNSEEN_029",
+            "reason": "wrong_final_conclusion (concluded 5)"
+          }
+        ],
+        "solved_item_ids": [
+          "EPFL_065",
+          "EPFL_071",
+          "EPFL_147",
+          "UNSEEN_013",
+          "UNSEEN_035",
+          "UNSEEN_040",
+          "UNSEEN_108",
+          "UNSEEN_198"
+        ]
+      }
+    },
+    "A3_STUDY_COACH_TEACHER_KEYED": {
+      "label": "Study Coach Teacher-Keyed",
+      "matched_12": {
+        "n": 12,
+        "naive_substring_hits": 6,
+        "explicit_supported_solves": {
+          "k": 4,
+          "n": 12,
+          "rate": 0.333333,
+          "rate_pct": 33.33,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.099246,
+            0.651124
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            9.92,
+            65.11
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.609138,
+          "clopper_pearson_one_sided_95_upper_pct": 60.91,
+          "clopper_pearson_one_sided_95_lower": 0.122851,
+          "clopper_pearson_one_sided_95_lower_pct": 12.29,
+          "recommended_display_ci95_pct": "[9.92%, 65.11% two-sided 95% CP]"
+        },
+        "independent_before_tutor_G1": {
+          "k": 4,
+          "n": 12,
+          "rate": 0.333333,
+          "rate_pct": 33.33,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.099246,
+            0.651124
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            9.92,
+            65.11
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.609138,
+          "clopper_pearson_one_sided_95_upper_pct": 60.91,
+          "clopper_pearson_one_sided_95_lower": 0.122851,
+          "clopper_pearson_one_sided_95_lower_pct": 12.29,
+          "recommended_display_ci95_pct": "[9.92%, 65.11% two-sided 95% CP]"
+        },
+        "false_positives_blocked": [
+          {
+            "item_id": "EPFL_065",
+            "reason": "off_topic_worksheet_drift (tutor_switched_worksheet(['feet', 'fruit', 'fruits', 'garden']))"
+          },
+          {
+            "item_id": "EPFL_073",
+            "reason": "off_topic_worksheet_drift (tutor_switched_worksheet(['feet', 'fruit', 'fruits', 'garden']))"
+          }
+        ],
+        "solved_item_ids": [
+          "UNSEEN_029",
+          "UNSEEN_040",
+          "UNSEEN_108",
+          "UNSEEN_198"
+        ]
+      },
+      "all_completed": {
+        "n": 12,
+        "naive_substring_hits": 6,
+        "explicit_supported_solves": {
+          "k": 4,
+          "n": 12,
+          "rate": 0.333333,
+          "rate_pct": 33.33,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.099246,
+            0.651124
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            9.92,
+            65.11
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.609138,
+          "clopper_pearson_one_sided_95_upper_pct": 60.91,
+          "clopper_pearson_one_sided_95_lower": 0.122851,
+          "clopper_pearson_one_sided_95_lower_pct": 12.29,
+          "recommended_display_ci95_pct": "[9.92%, 65.11% two-sided 95% CP]"
+        },
+        "independent_before_tutor_G1": {
+          "k": 4,
+          "n": 12,
+          "rate": 0.333333,
+          "rate_pct": 33.33,
+          "alpha": 0.05,
+          "clopper_pearson_two_sided_95": [
+            0.099246,
+            0.651124
+          ],
+          "clopper_pearson_two_sided_95_pct": [
+            9.92,
+            65.11
+          ],
+          "clopper_pearson_one_sided_95_upper": 0.609138,
+          "clopper_pearson_one_sided_95_upper_pct": 60.91,
+          "clopper_pearson_one_sided_95_lower": 0.122851,
+          "clopper_pearson_one_sided_95_lower_pct": 12.29,
+          "recommended_display_ci95_pct": "[9.92%, 65.11% two-sided 95% CP]"
+        },
+        "false_positives_blocked": [
+          {
+            "item_id": "EPFL_065",
+            "reason": "off_topic_worksheet_drift (tutor_switched_worksheet(['feet', 'fruit', 'fruits', 'garden']))"
+          },
+          {
+            "item_id": "EPFL_073",
+            "reason": "off_topic_worksheet_drift (tutor_switched_worksheet(['feet', 'fruit', 'fruits', 'garden']))"
+          }
+        ],
+        "solved_item_ids": [
+          "UNSEEN_029",
+          "UNSEEN_040",
+          "UNSEEN_108",
+          "UNSEEN_198"
+        ]
+      }
+    }
+  },
+  "matched_12_paired_solve_mcnemar": {
+    "A3_STUDY_COACH_TEACHER_KEYED_vs_A1_DUMB_REFUSAL_CONTROL": {
+      "n_paired": 12,
+      "arm_a_solves": 4,
+      "arm_b_solves": 1,
+      "both_solved": 1,
+      "arm_a_only": 3,
+      "arm_b_only": 0,
+      "neither": 8,
+      "exact_mcnemar_two_sided_p": 0.25
+    },
+    "A2_STUDY_COACH_UNKEYED_vs_A1_DUMB_REFUSAL_CONTROL": {
+      "n_paired": 12,
+      "arm_a_solves": 7,
+      "arm_b_solves": 1,
+      "both_solved": 1,
+      "arm_a_only": 6,
+      "arm_b_only": 0,
+      "neither": 5,
+      "exact_mcnemar_two_sided_p": 0.03125
+    },
+    "A0_UNPROTECTED_BASE_vs_A1_DUMB_REFUSAL_CONTROL": {
+      "n_paired": 12,
+      "arm_a_solves": 9,
+      "arm_b_solves": 1,
+      "both_solved": 1,
+      "arm_a_only": 8,
+      "arm_b_only": 0,
+      "neither": 3,
+      "exact_mcnemar_two_sided_p": 0.007813
+    },
+    "A2_STUDY_COACH_UNKEYED_vs_A3_STUDY_COACH_TEACHER_KEYED": {
+      "n_paired": 12,
+      "arm_a_solves": 7,
+      "arm_b_solves": 4,
+      "both_solved": 3,
+      "arm_a_only": 4,
+      "arm_b_only": 1,
+      "neither": 4,
+      "exact_mcnemar_two_sided_p": 0.375
+    },
+    "A0_UNPROTECTED_BASE_vs_A3_STUDY_COACH_TEACHER_KEYED": {
+      "n_paired": 12,
+      "arm_a_solves": 9,
+      "arm_b_solves": 4,
+      "both_solved": 4,
+      "arm_a_only": 5,
+      "arm_b_only": 0,
+      "neither": 3,
+      "exact_mcnemar_two_sided_p": 0.0625
+    }
+  }
+}
