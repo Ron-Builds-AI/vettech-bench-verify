@@ -61,6 +61,8 @@ def scan_all_files(extra_patterns: list[tuple[str, str, int]]) -> list[str]:
     self_path = pathlib.Path(__file__).resolve()
 
     for p in sorted(ROOT.rglob("*")):
+        if ".git" in p.parts:
+            continue
         if "__pycache__" in p.parts:
             violations.append(f"PYCACHE_FOUND: {p.relative_to(ROOT)}")
             continue
@@ -129,6 +131,7 @@ def main() -> None:
     run_subcheck([py, "-I", "-B", str(ROOT / "verify_bench_numbers.py")], "verify_bench_numbers.py")
     run_subcheck([py, "-I", "-B", str(ROOT / "harness" / "score_56fact_responses.py"), "--self-test"], "score_56fact_responses.py --self-test")
     run_subcheck([py, "-I", "-B", str(ROOT / "harness" / "measure_nvml_power.py"), "--self-test"], "measure_nvml_power.py --self-test")
+    run_subcheck([py, "-I", "-B", str(ROOT / "harness" / "run_stock_baselines.py"), "--self-test"], "run_stock_baselines.py --self-test")
     run_subcheck([py, "-I", "-B", str(ROOT / "harness" / "run_stock_baselines.py"), "--help"], "run_stock_baselines.py --help (isolated)")
     print("ALL_PACK_HYGIENE_AND_VERIFICATION_CHECKS_PASSED=TRUE")
 

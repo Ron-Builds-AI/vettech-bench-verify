@@ -1,0 +1,2 @@
+# Preserve exact byte-for-byte LF line endings on SHA-256 verified benchmark receipts across all OS checkouts.
+receipts/** -text

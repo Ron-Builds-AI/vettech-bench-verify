@@ -32,10 +32,19 @@ python tests/test_pack_hygiene.py
 1. Start an unmodified Stock `llama-server` or `vLLM` instance using the exact flags in [harness/STOCK_LLAMA_SERVER_COMMANDS.md](harness/STOCK_LLAMA_SERVER_COMMANDS.md).
 2. Run the 56-fact multi-user profile workload (`harness/benchmark_56fact_prompts.json`):
    ```bash
+   # Single-GPU Track 01 example:
    python harness/run_stock_baselines.py \
      --endpoint http://127.0.0.1:8080/v1/chat/completions \
      --mode full_profile --batch-size 32 --waves 2 --max-tokens 96 --ignore-eos --nvml-gpu 0
+
+   # Dual-GPU Track 02 30B example (1,200 s timeout for ~604 s P95 prompts + dual-host NVML metering):
+   python harness/run_stock_baselines.py \
+     --endpoint http://127.0.0.1:8080/v1/chat/completions \
+     --mode full_profile --batch-size 64 --waves 1 --max-tokens 64 \
+     --ignore-eos --disable-thinking --timeout-s 1200 \
+     --nvml-gpu 0 --remote-nvml rpc-worker:0
    ```
+   (For two GPUs on the same host, use `--nvml-gpus 0,1` instead of `--nvml-gpu 0 --remote-nvml ...`.)
 3. Score any saved JSONL replies offline with zero GPU required:
    ```bash
    python harness/score_56fact_responses.py --responses-jsonl replies.jsonl

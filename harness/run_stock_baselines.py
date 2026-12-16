@@ -31,7 +31,7 @@ _HARNESS_DIR = str(pathlib.Path(__file__).resolve().parent)
 if _HARNESS_DIR not in sys.path:
     sys.path.insert(0, _HARNESS_DIR)
 
-from measure_nvml_power import NvmlPowerSampler, compute_energy_summary
+from measure_nvml_power import MultiGpuPowerSampler
 from score_56fact_responses import score_records
 
 
@@ -118,14 +118,13 @@ def build_prompts(
     return out
 
 
-def send_one(
-    endpoint: str,
+def build_payload(
     model: str,
     sys_msg: str,
     user_msg: str,
     max_tokens: int,
     ignore_eos: bool,
-    timeout_s: float = 300.0,
+    disable_thinking: bool = False,
 ) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "model": model,
@@ -138,6 +137,29 @@ def send_one(
     }
     if ignore_eos:
         payload["ignore_eos"] = True
+    if disable_thinking:
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    return payload
+
+
+def send_one(
+    endpoint: str,
+    model: str,
+    sys_msg: str,
+    user_msg: str,
+    max_tokens: int,
+    ignore_eos: bool,
+    timeout_s: float = 1200.0,
+    disable_thinking: bool = False,
+) -> dict[str, Any]:
+    payload = build_payload(
+        model=model,
+        sys_msg=sys_msg,
+        user_msg=user_msg,
+        max_tokens=max_tokens,
+        ignore_eos=ignore_eos,
+        disable_thinking=disable_thinking,
+    )
 
     t0 = time.perf_counter()
     req = urllib.request.Request(
@@ -161,6 +183,113 @@ def send_one(
     }
 
 
+def parse_nvml_targets(nvml_gpu: int, nvml_gpus: str, remote_nvml: list[str]) -> tuple[list[int], list[str]]:
+    """Resolve local GPU indices and remote SSH GPU targets without duplicates."""
+    local_indices: list[int] = []
+    if nvml_gpus.strip():
+        for raw in nvml_gpus.split(","):
+            tok = raw.strip()
+            if tok:
+                idx = int(tok)
+                if idx < 0:
+                    raise ValueError(f"Local GPU index must be >= 0: {idx}")
+                if idx not in local_indices:
+                    local_indices.append(idx)
+    if nvml_gpu >= 0 and nvml_gpu not in local_indices:
+        local_indices.insert(0, int(nvml_gpu))
+
+    remotes: list[str] = []
+    for item in remote_nvml:
+        for raw in item.split(","):
+            tok = raw.strip()
+            if tok and tok not in remotes:
+                remotes.append(tok)
+    return local_indices, remotes
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description="Run reproducible Stock baselines against an OpenAI-compatible server.")
+    ap.add_argument("--endpoint", default="", help="e.g. http://127.0.0.1:8080/v1/chat/completions")
+    ap.add_argument("--model", default="local-model")
+    ap.add_argument("--mode", choices=["full_profile", "vector_rag", "short_oracle"], default="full_profile")
+    ap.add_argument("--batch-size", type=int, default=32, help="Concurrent users in batch (32, 64, 128, or 256)")
+    ap.add_argument("--all-5-classes", action="store_true", help="Evaluate all 5 query classes per user (e.g. 32x5 = 160 queries)")
+    ap.add_argument("--waves", type=int, default=1, help="Number of back-to-back waves (use >=2 for >=10 s NVML windows)")
+    ap.add_argument("--max-tokens", type=int, default=96)
+    ap.add_argument("--ignore-eos", action="store_true", help="Force exact max-tokens generation length for throughput/energy parity")
+    ap.add_argument(
+        "--disable-thinking",
+        action="store_true",
+        help="Send chat_template_kwargs.enable_thinking=false (used in Track 02 Nemotron-3-Nano-30B runs)",
+    )
+    ap.add_argument(
+        "--timeout-s",
+        type=float,
+        default=1200.0,
+        help="Per-request HTTP response timeout in seconds (default 1200.0 so slow B=64 30B ~604 s P95 prompts do not time out)",
+    )
+    ap.add_argument("--dataset", default=str(pathlib.Path(__file__).with_name("benchmark_56fact_prompts.json")))
+    ap.add_argument("--rag-model", default="sentence-transformers/all-MiniLM-L6-v2")
+    ap.add_argument("--nvml-gpu", type=int, default=-1, help="Single local GPU index to meter via NVML (-1 disables)")
+    ap.add_argument("--nvml-gpus", type=str, default="", help="Comma-separated local GPU indices to meter via NVML (e.g. 0,1)")
+    ap.add_argument(
+        "--remote-nvml",
+        action="append",
+        default=[],
+        help="Remote SSH GPU target(s) as SSH_HOST[:GPU_IDX] (repeatable or comma-separated, e.g. --remote-nvml rpc-worker:0)",
+    )
+    ap.add_argument(
+        "--remote-nvml-interval-ms",
+        type=int,
+        default=250,
+        help="Polling interval in ms for remote SSH nvidia-smi streams (default 250)",
+    )
+    ap.add_argument("--idle-w", type=float, default=0.0, help="Pre-measured combined GPU board idle Watts for net energy")
+    ap.add_argument("--out-json", type=pathlib.Path, help="Optional output JSON receipt path")
+    ap.add_argument("--nvml-csv", type=pathlib.Path, help="Optional raw NVML CSV output path (per-GPU suffixes added for multi-GPU)")
+    ap.add_argument("--self-test", action="store_true", help="Run offline CLI, timeout, payload, and multi-GPU target unit tests")
+    return ap
+
+
+def run_self_test() -> None:
+    ap = build_arg_parser()
+    # Default timeout comfortably covers Track 02 B=64 30B ~604 s P95 full-profile prompt processing
+    a_def = ap.parse_args(["--endpoint", "http://127.0.0.1:8080/v1/chat/completions"])
+    assert a_def.timeout_s == 1200.0, f"Unexpected default timeout_s={a_def.timeout_s}"
+    # Dual-host RPC CLI invocation (local GPU 0 + remote RPC host GPU 0 + custom timeout + disable-thinking)
+    a_dual = ap.parse_args(
+        [
+            "--endpoint",
+            "http://127.0.0.1:8080/v1/chat/completions",
+            "--batch-size",
+            "64",
+            "--max-tokens",
+            "64",
+            "--ignore-eos",
+            "--disable-thinking",
+            "--timeout-s",
+            "1800",
+            "--nvml-gpu",
+            "0",
+            "--remote-nvml",
+            "rpc-worker:0",
+        ]
+    )
+    assert a_dual.timeout_s == 1800.0
+    assert a_dual.disable_thinking is True
+    loc, rem = parse_nvml_targets(a_dual.nvml_gpu, a_dual.nvml_gpus, a_dual.remote_nvml)
+    assert loc == [0] and rem == ["rpc-worker:0"]
+    # Local 2-GPU invocation
+    a_loc2 = ap.parse_args(["--endpoint", "http://127.0.0.1:8080/v1/chat/completions", "--nvml-gpus", "0,1"])
+    loc2, rem2 = parse_nvml_targets(a_loc2.nvml_gpu, a_loc2.nvml_gpus, a_loc2.remote_nvml)
+    assert loc2 == [0, 1] and rem2 == []
+    # Payload check with disable_thinking and ignore_eos
+    pl = build_payload("nemotron-30b", "sys", "usr", max_tokens=64, ignore_eos=True, disable_thinking=True)
+    assert pl["ignore_eos"] is True
+    assert pl["chat_template_kwargs"] == {"enable_thinking": False}
+    print("SELF_TEST_PASS: run_stock_baselines.py (timeout_s, disable_thinking, local + remote multi-GPU CLI verified)")
+
+
 def pct(vals: list[float], p: float) -> float:
     if not vals:
         return 0.0
@@ -170,28 +299,30 @@ def pct(vals: list[float], p: float) -> float:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Run reproducible Stock baselines against an OpenAI-compatible server.")
-    ap.add_argument("--endpoint", required=True, help="e.g. http://127.0.0.1:8080/v1/chat/completions")
-    ap.add_argument("--model", default="local-model")
-    ap.add_argument("--mode", choices=["full_profile", "vector_rag", "short_oracle"], default="full_profile")
-    ap.add_argument("--batch-size", type=int, default=32, help="Concurrent users in batch (32, 64, 128, or 256)")
-    ap.add_argument("--all-5-classes", action="store_true", help="Evaluate all 5 query classes per user (e.g. 32x5 = 160 queries)")
-    ap.add_argument("--waves", type=int, default=1, help="Number of back-to-back waves (use >=2 for >=10 s NVML windows)")
-    ap.add_argument("--max-tokens", type=int, default=96)
-    ap.add_argument("--ignore-eos", action="store_true", help="Force exact max-tokens generation length for throughput/energy parity")
-    ap.add_argument("--dataset", default=str(pathlib.Path(__file__).with_name("benchmark_56fact_prompts.json")))
-    ap.add_argument("--rag-model", default="sentence-transformers/all-MiniLM-L6-v2")
-    ap.add_argument("--nvml-gpu", type=int, default=-1, help="GPU index to meter via NVML (-1 disables NVML)")
-    ap.add_argument("--idle-w", type=float, default=0.0, help="Pre-measured GPU board idle Watts for net energy")
-    ap.add_argument("--out-json", type=pathlib.Path, help="Optional output JSON receipt path")
-    ap.add_argument("--nvml-csv", type=pathlib.Path, help="Optional raw NVML CSV output path")
+    ap = build_arg_parser()
     args = ap.parse_args()
+    if args.self_test:
+        run_self_test()
+        return
+    if not args.endpoint:
+        ap.error("--endpoint is required unless --self-test is specified.")
+    if args.timeout_s <= 0:
+        ap.error("--timeout-s must be > 0.")
 
     dataset = json.loads(pathlib.Path(args.dataset).read_text(encoding="utf-8"))
     users = dataset["users"][: args.batch_size]
     prompts = build_prompts(users, args.mode, args.rag_model, all_5_classes=args.all_5_classes)
 
-    sampler = NvmlPowerSampler(gpu_index=args.nvml_gpu) if args.nvml_gpu >= 0 else None
+    local_gpus, remote_specs = parse_nvml_targets(args.nvml_gpu, args.nvml_gpus, args.remote_nvml)
+    sampler = (
+        MultiGpuPowerSampler(
+            local_gpu_indices=local_gpus,
+            remote_specs=remote_specs,
+            remote_interval_ms=args.remote_nvml_interval_ms,
+        )
+        if (local_gpus or remote_specs)
+        else None
+    )
     latencies: list[float] = []
     scored_records: list[dict[str, Any]] = []
     total_prompt_tokens = 0
@@ -201,12 +332,25 @@ def main() -> None:
         sampler.start()
     t0 = time.perf_counter()
     wall_s = 1e-6
-    hw_j = None
     try:
         for w_idx in range(args.waves):
             with concurrent.futures.ThreadPoolExecutor(max_workers=args.batch_size) as ex:
                 futs = [
-                    (u, cls, ex.submit(send_one, args.endpoint, args.model, u["sys_msg"], umsg, args.max_tokens, args.ignore_eos))
+                    (
+                        u,
+                        cls,
+                        ex.submit(
+                            send_one,
+                            args.endpoint,
+                            args.model,
+                            u["sys_msg"],
+                            umsg,
+                            args.max_tokens,
+                            args.ignore_eos,
+                            args.timeout_s,
+                            args.disable_thinking,
+                        ),
+                    )
                     for (u, cls, umsg) in prompts
                 ]
                 for u, cls, fut in futs:
@@ -217,11 +361,12 @@ def main() -> None:
                     if w_idx == 0:
                         scored_records.append({"uid": u["uid"], "q_class": cls, "reply": res["reply"]})
         wall_s = max(1e-6, time.perf_counter() - t0)
-        hw_j = sampler.stop() if sampler is not None else None
+        if sampler is not None:
+            sampler.stop()
     finally:
         if sampler is not None:
             if args.nvml_csv:
-                sampler.write_csv(args.nvml_csv)
+                sampler.write_csvs(args.nvml_csv)
             sampler.close()
 
     recall = score_records(dataset, scored_records)
@@ -233,6 +378,9 @@ def main() -> None:
         "waves": args.waves,
         "max_tokens": args.max_tokens,
         "ignore_eos": bool(args.ignore_eos),
+        "disable_thinking": bool(args.disable_thinking),
+        "timeout_s": float(args.timeout_s),
+        "nvml_targets": sampler.target_labels if sampler is not None else [],
         "wall_s": round(wall_s, 3),
         "total_prompt_tokens": total_prompt_tokens,
         "total_completion_tokens": total_completion_tokens,
@@ -245,10 +393,10 @@ def main() -> None:
         },
         "recall_wave1": recall,
     }
-    if sampler is not None and sampler.samples:
-        report["nvml_gpu_board_only"] = compute_energy_summary(
-            sampler.samples, total_tokens=total_completion_tokens, idle_w=args.idle_w, hw_energy_j=hw_j
-        )
+    if sampler is not None:
+        nvml_summary = sampler.summarize(total_tokens=total_completion_tokens, idle_w=args.idle_w, wall_s=wall_s)
+        if nvml_summary is not None:
+            report["nvml_gpu_board_only"] = nvml_summary
 
     txt = json.dumps(report, indent=2, allow_nan=False)
     print(txt)

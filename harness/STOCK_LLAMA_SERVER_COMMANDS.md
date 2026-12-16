@@ -111,6 +111,23 @@ llama-server -m Nemotron-3-Nano-30B-A3B-IQ4_XS.gguf \
   --host 127.0.0.1 --port 8080 --no-webui
 ```
 
+Drive the matched `B=64` full-profile 30B baseline (64 tok/user, `enable_thinking=False`, `--timeout-s 1200` so slow ~604 s P95 full-profile prefill completes cleanly, metering both GPUs across the primary host and SSH RPC worker):
+```bash
+# Dual-host SSH RPC setup (local GPU 0 + remote RPC host GPU 0):
+python harness/run_stock_baselines.py \
+  --endpoint http://127.0.0.1:8080/v1/chat/completions \
+  --mode full_profile --batch-size 64 --waves 1 --max-tokens 64 \
+  --ignore-eos --disable-thinking --timeout-s 1200 \
+  --nvml-gpu 0 --remote-nvml rpc-worker:0
+
+# Single-host 2-GPU setup (local GPUs 0 and 1):
+python harness/run_stock_baselines.py \
+  --endpoint http://127.0.0.1:8080/v1/chat/completions \
+  --mode full_profile --batch-size 64 --waves 1 --max-tokens 64 \
+  --ignore-eos --disable-thinking --timeout-s 1200 \
+  --nvml-gpus 0,1
+```
+
 ---
 
 ## Metering Caveat
